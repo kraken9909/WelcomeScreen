@@ -1,4 +1,35 @@
-# WelcomeScreen
+# WelcomeScreen - Cyrillic Support Fix for Minecraft 1.20.1
+
+This is a fork of the original [WelcomeScreen](https://github.com/Globox1997/WelcomeScreen) mod with fixes for proper Cyrillic character rendering.
+
+## Changes Made
+
+### 1. WelcomeScreen.java
+- **Fixed constructor**: Title is now created dynamically on each screen open instead of being cached as translatable text
+- **Fixed buttons**: All buttons now use `Text.literal()` instead of `Text.translatable()` for proper text display
+
+### 2. WelcomeScreenLoader.java
+- **Added explicit UTF-8 encoding**: JSON files are now read with `StandardCharsets.UTF_8`
+- This ensures correct reading of Cyrillic characters from configuration files
+
+### 3. Version Updates
+- **Minecraft**: 1.20.1
+- **Fabric Loader**: 0.15.0
+- **Java**: >=17
+
+## Important Note About Fonts
+
+Minecraft's default font may not contain all Cyrillic glyphs. If Cyrillic characters still display incorrectly after installing the mod, you will need to:
+
+1. Install a resource pack with Cyrillic support
+2. Or use a font improvement mod (e.g., "Better Fonts")
+
+All code changes ensure proper handling of Cyrillic text at the program level.
+
+---
+
+## Original Description
+
 WelcomeScreen is a simple mod which adds a welcome screen on the players first join.
 
 ### Installation
